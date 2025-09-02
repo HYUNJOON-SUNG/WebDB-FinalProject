@@ -1,0 +1,55 @@
+<!-- 202135978 성현준 -->
+<div class="container my-4">
+
+    <form action="/purchase/cart_order" method="post">
+        <table class="table table-bordered text-center align-middle">
+            <thead>
+                <tr>
+                    <th>구매선택</th>
+                    <th>상품</th>
+                    <th>상품명</th>
+                    <th>단가</th>
+                    <th>담은날</th>
+                    <th>수량</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (carts.length > 0) { %>
+                    <% for (let i = 0; i < carts.length; i++) { %>
+                        <tr>
+                            <td>
+                                <input type="checkbox" name="selected[]" value="<%= carts[i].cart_id %>">
+                            </td>
+                            <td>
+                                <% if (carts[i].image) { %>
+                                    <img src="/<%= carts[i].image %>" style="width: 100px; height: 100px; object-fit: cover;">
+                                <% } else { %>
+                                    이미지 없음
+                                <% } %>
+                            </td>
+                            <td><%= carts[i].name %></td>
+                            <td><%= carts[i].price.toLocaleString('ko-KR') %> 원</td>
+                            <td><%= carts[i].date %></td>
+                            <td>
+                                <input type="number" name="qty_<%= carts[i].cart_id %>" value="1" min="1"  style="width: 70px; margin: auto;">
+                            </td>
+                        </tr>
+                    <% } %>
+                <% } %>
+            </tbody>
+        </table>
+
+        <% if (carts.length === 0) { %>
+            <p class="mt-3">장바구니에 담긴 상품이 없습니다.</p>
+        <% } %>
+
+        <div class="mt-3 d-flex justify-content-end gap-2">
+            <button type="submit" formaction="/purchase/cart_order" class="btn btn-outline-primary">결제</button>
+            <button type="submit" formaction="/purchase/cart_delete" class="btn btn-outline-primary"
+                    onclick="return confirm('정말로 삭제하시겠습니까?');">
+                삭제
+            </button>
+            <a href="/" class="btn btn-outline-primary">상품 목록 돌아가기</a>
+        </div>
+    </form>
+</div>

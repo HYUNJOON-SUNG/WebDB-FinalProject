@@ -1,0 +1,41 @@
+<!-- 202135978 성현준 -->
+
+<div class="container my-3">
+    <table class="table table-bordered border-primary table-hover text-center align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th>loginid</th>
+                <th>고객명</th>
+                <th>상품id</th>
+                <th>상품명</th>
+                <th>일자</th>
+                <th colspan="2"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (carts.length > 0) { %>
+                <% for (let i = 0; i < carts.length; i++) { %>
+                    <tr>
+                        <td><%= carts[i].loginid %></td>
+                        <td><%= carts[i].customer_name %></td>
+                        <td><%= carts[i].prod_id %></td>
+                        <td><%= carts[i].product_name %></td>
+                        <td><%= carts[i].date %></td>
+                        <td>
+                            <a href="/cartupdate/<%= carts[i].cart_id %>" class="text-decoration-none">수정</a>
+                        </td>
+                        <td>
+                            <a href="/cartdelete/<%= carts[i].cart_id %>" 
+                               class="text-decoration-none" 
+                               onclick="return confirm('정말로 삭제하시겠습니까?')">삭제</a>
+                        </td>
+                    </tr>
+                <% } %>
+            <% } %>
+        </tbody>
+    </table>
+
+    <% if (carts.length === 0) { %>
+        <p class="mt-3">장바구니 내역이 없습니다.</p>
+    <% } %>
+</div>

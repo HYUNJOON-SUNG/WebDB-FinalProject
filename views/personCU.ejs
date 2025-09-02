@@ -1,0 +1,91 @@
+<!-- 202135978 성현준 -->
+ 
+<div class="container">
+
+	<% if (mode === 'create') { %>
+	<h2>관리자 기능 : 회원생성</h2>
+	<form action="/person/create_process" method="post" >
+		<div class="mb-3">
+			<label class="form-label" for="id">ID</label> 
+			<input class="form-control" type="text" name="loginid" placeholder="아이디를 입력해 주세요" style = "width:300px;" />
+		</div>
+		<div class="mb-3">
+			<label class="form-label" for="id">PW</label> 
+			<input class="form-control" type="text" name="password" placeholder="패스워드를 입력해 주세요" style = "width:300px;" />
+		</div>
+		<div class="mb-3" >
+			<label class="form-label" for="id">이름</label> 
+			<input class="form-control" type="text" name="name" placeholder="이름을 입력해 주세요" value="" style = "width:300px;" />
+		</div>
+		<div class="mb-3">
+			<label class="form-label" for="id">성별</label>&nbsp;&nbsp;&nbsp; 
+			<input type="radio" name="mf" value="m" checked />&nbsp;남자&nbsp;&nbsp;&nbsp;
+			<input type="radio" name="mf" value="f" />&nbsp;여자
+		</div>
+		<div class="mb-3">
+			<label class="form-label" for="id">주소</label> 
+			<input class="form-control" type="text" name="address" placeholder="주소를 입력해 주세요" value="" style = "width:300px;" />
+		</div>
+		<div class="mb-3">
+			<label class="form-label" for="id">전화번호</label> 
+			<input class="form-control" type="text" name="tel" placeholder="000-0000-0000" value="" style = "width:300px;" />
+		</div>
+		<div class="mb-3">
+			<label class="form-label" for="id">생일</label> 
+			<input class="form-control" type="text" name="birth" placeholder="YYYYMMDD" value="" style = "width:300px;" />
+		</div>
+		<div class="mb-3">
+			<label for="class">CLASS</label>
+			<select name="class">
+				<option value="CEO">경영자</option>
+				<option value="MNG">관리자</option>
+				<option value="CST">고객</option>
+			</select>
+		</div>
+		<button class="btn btn-outline-primary btn-sm" type="submit">입력</button>
+		<a href="/person/view"><button class="btn btn-outline-primary btn-sm" type="button">고객 목록 돌아가기</button></a>
+	</form>
+
+	<% } else if (mode === 'update') { %>
+		<h2>관리자 기능 : 회원 정보 수정</h2>
+	<form action="/person/update_process" method="post" >
+		<input type="hidden" name="loginid" value="<%= data.loginid %>">
+		<div class="mb-3">
+			<label class="form-label" for="id">PW</label> 
+			<input class="form-control" type="text" name="password" placeholder="패스워드를 입력해 주세요" style = "width:300px;" value="<%= data.password %>"/>
+		</div>
+		<div class="mb-3" >
+			<label class="form-label" for="id">이름</label> 
+			<input class="form-control" type="text" name="name" placeholder="이름을 입력해 주세요" value="<%= data.name %>" style = "width:300px;" />
+		</div>
+		<div class="mb-3">
+			<label class="form-label" for="id">성별</label>&nbsp;&nbsp;&nbsp; 
+			<input type="radio" name="mf" value="m" <% if (data.mf === 'm') { %> checked <% } %> /> 남자 &nbsp;&nbsp;&nbsp;
+			<input type="radio" name="mf" value="f" <% if (data.mf === 'f') { %> checked <% } %> /> 여자
+		</div>
+		<div class="mb-3">
+			<label class="form-label" for="id">주소</label> 
+			<input class="form-control" type="text" name="address" placeholder="주소를 입력해 주세요" value="<%= data.address %>" style = "width:300px;" />
+		</div>
+		<div class="mb-3">
+			<label class="form-label" for="id">전화번호</label> 
+			<input class="form-control" type="text" name="tel" placeholder="000-0000-0000" value="<%= data.tel %>" style = "width:300px;" />
+		</div>
+		<div class="mb-3">
+			<label class="form-label" for="id">생일</label> 
+			<input class="form-control" type="text" name="birth" placeholder="YYYYMMDD" value="<%= data.birth %>" style = "width:300px;" />
+		</div>
+		<div class="mb-3">
+			<label for="class">CLASS</label>
+			<select name="class">
+				<option value="CEO" <% if (data.class === 'CEO') { %> selected <% } %>>경영자</option>
+				<option value="MNG" <% if (data.class === 'MNG') { %> selected <% } %>>관리자</option>
+				<option value="CST" <% if (data.class === 'CST') { %> selected <% } %>>고객</option>
+			</select>
+		</div>
+		<button class="btn btn-outline-primary btn-sm" type="submit">입력</button>
+		<a href="/person/view"><button class="btn btn-outline-primary btn-sm" type="button">고객 목록 돌아가기</button></a>
+	</form>
+	<% } %>
+
+</div>

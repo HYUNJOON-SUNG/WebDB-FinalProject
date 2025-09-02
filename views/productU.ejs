@@ -1,0 +1,71 @@
+<!-- 202135978 성현준 -->
+<div class="container">  
+
+    <h2>상품 수정</h2>
+
+    <form action="/product/update_process" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="prodId" value="<%= product.prod_id %>">
+        <div class="mb-3">
+            <label class="form-label" for="id_main">카테고리 </label> 
+            <select name="category" id="id_main">
+                <% for (var i = 0; i < categories.length; i++) { %>
+                    <option value="<%= categories[i].main_id %>:<%= categories[i].sub_id %>" 
+                        <%= (categories[i].main_id + ':' + categories[i].sub_id === product.main_id + ':' + product.sub_id) ? 'selected' : '' %>>
+                        <%= categories[i].main_name %> : <%= categories[i].sub_name %>
+                    </option>
+                <% } %>
+            </select>
+        </div>
+
+        <div class="mb-3" style="display: flex; gap: 30px;">
+            <div style="width: 50%;">
+                <label class="form-label" for="name">제품명</label>
+                <input class="form-control" type="text" name="name" value="<%= product.name %>" />
+            </div>
+            <div style="width: 50%;">
+                <label class="form-label" for="price">가격</label>
+                <input class="form-control" type="text" name="price" value="<%= product.price %>" />
+            </div>
+        </div>
+        
+        <div class="mb-3" style="display: flex; gap: 30px;">
+            <div style="width: 50%;">
+                <label class="form-label" for="stock">재고</label>
+                <input class="form-control" type="text" name="stock" value="<%= product.stock %>" />
+            </div>
+            <div style="width: 50%;">
+                <label class="form-label" for="brand">브랜드</label>
+                <input class="form-control" type="text" name="brand" value="<%= product.brand %>" />
+            </div>
+        </div>
+
+        <div class="mb-3" style="display: flex; gap: 30px;">
+            <div style="width: 50%;">
+                <label class="form-label" for="supplier">공급자</label>
+                <input class="form-control" type="text" name="supplier" value="<%= product.supplier %>" />
+            </div>
+            <div style="width: 50%; visibility: hidden;">
+                <label class="form-label"></label>
+                <input class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3" style="display: flex; gap: 10px;">
+            <input type="text" id="file-path" placeholder="이미지파일" style="width: 300px;" readonly value="<%= product.image %>">
+            <input type="file" name="image" id="file-input">
+        </div>
+
+        <div class="mb-3" style="display: flex; gap: 10px;">
+            <button class="btn btn-outline-primary btn-sm" type="submit">수정</button>
+            <a href="/product/view"><button class="btn btn-outline-primary btn-sm" type="button">제품목록 돌아가기</button></a>
+        </div>
+    </form>
+
+    <script>
+        document.getElementById('file-input').addEventListener('change', function() {
+            const filePath = this.value;
+            document.getElementById('file-path').value = filePath;
+        });
+    </script>
+
+</div>

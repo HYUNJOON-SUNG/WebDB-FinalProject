@@ -1,0 +1,37 @@
+<div class="container">	
+	
+    
+    <h2><%= type.title %> 작성</h2>
+	<form action="/board/create_process" method="post">
+        <input type="hidden" name="type_id" value="<%= type.type_id %>">
+        <input type="hidden" name="loginid" value="<%= loginid %>">
+
+        <div class="mb-3">
+            <label class="form-label">제목</label> 
+            <input class="form-control" type="text" name="title" style="width:300px;" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">작성자</label> 
+            <input class="form-control" type="text" value="<%= who %>" style="width:300px;" disabled />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">내용</label> 
+            <textarea class="form-control" name="content" style="width:800px;height:200px;"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">갱신삭제시 비밀번호</label> 
+            <input class="form-control" type="text" name="password" style="width:300px;" />
+        </div>
+
+        <button class="btn btn-outline-primary btn-sm" type="submit">생성</button>
+    </form>
+
+    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+        <a href="/board/view/<%= type.type_id %>/1">
+            <button type="button" class="btn btn-info me-md-2">목록</button>
+        </a>
+    </div>
+</div>

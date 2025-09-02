@@ -1,0 +1,93 @@
+<!-- 202135978 성현준 -->
+
+<div class="container my-3">
+    <table class="table table-bordered border-primary table-hover text-center">
+        <thead class="table-primary">
+            <tr>
+                <th>ID</th>
+                <th>PW</th>
+                <th>이름</th>
+                <th>성별</th>
+                <th>주소</th>
+                <th>전화번호</th>
+                <th>생일</th>
+                <th>클래스</th>
+                <th colspan="2">메뉴</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (persons.length > 0) { %>
+                <% for (var i = 0; i < persons.length; i++) { %>
+            <tr>
+                <td><%= persons[i].loginid %></td>
+                <td><%= persons[i].password %></td>
+                <td><%= persons[i].name %></td>
+                <td>
+                    <% if (persons[i].mf === 'm') { %>
+                        남자
+                    <% } else if (persons[i].mf === 'f') { %>
+                        여자
+                    <% } else { %>
+                        -
+                    <% } %>
+                </td>
+                <td><%= persons[i].address %></td>
+                <td><%= persons[i].tel %></td>
+                <td><%= persons[i].birth %></td>
+                <td>
+                    <% 
+                        let cls = persons[i].class;
+                        if (cls === 'CST') { %>
+                            CST(고객)
+                    <% } else if (cls === 'CEO') { %>
+                            CEO(경영자)
+                    <% } else if (cls === 'MNG') { %>
+                            MNG(관리자)
+                    <% } else { %>
+                            -
+                    <% } %>
+                </td>
+                <td>
+                    <a href="/person/update/<%= persons[i].loginid %>"  
+                        class="text-decoration-none">
+                        수정
+                    </a>
+                </td>
+                <td>
+                    <a href="/person/delete/<%= persons[i].loginid %>" 
+                        class="text-decoration-none" 
+                        onclick="return confirm('정말로 삭제하시겠습니까?')">
+                    삭제
+                    </a>
+                </td>
+            </tr>
+        <% } %>
+    <% } else { %>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <a href="#" class="text-decoration-none">수정</a>
+                    </td>
+                    <td>
+                        <a href="#" class="text-decoration-none" onclick="return confirm('정말로 삭제하시겠습니까?')">삭제</a>
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+
+    <% if (persons.length <= 0) { %>
+        <p class="mt-3">자료가 없으니 고객 추가 버튼으로 고객를 추가해 주십시오.</p>
+    <% } %>    
+
+    <a href="/person/create" class="text-decoration-none">
+        <button class="btn btn-outline-secondary btn-sm">고객 추가</button>
+    </a>
+</div>

@@ -1,0 +1,40 @@
+<div class="container">	
+    <h2><%= type.title %> 수정</h2>
+
+    <form action="/board/update_process" method="post">
+        <!-- 수정에 필요한 정보들 -->
+        <input type="hidden" name="board_id" value="<%= board.board_id %>">
+        <input type="hidden" name="type_id" value="<%= board.type_id %>">
+        <input type="hidden" name="loginid" value="<%= board.loginid %>">
+
+        <div class="mb-3">
+            <label class="form-label">제목</label> 
+            <input class="form-control" type="text" name="title" style="width:300px;" value="<%= board.title %>" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">작성자</label> 
+            <input class="form-control" type="text" value="<%= board.name %>" style="width:300px;" disabled />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">내용</label> 
+            <textarea class="form-control" name="content" style="width:800px;height:200px;"><%= board.content %></textarea>
+        </div>
+
+        <% if (cls !== 'MNG') { %>
+            <div class="mb-3">
+                <label class="form-label">갱신삭제시 비밀번호</label> 
+                <input class="form-control" type="text" name="password" style="width:300px;" placeholder="비밀번호를 입력하세요" />
+            </div>
+        <% } %>
+
+        <button class="btn btn-outline-primary btn-sm" type="submit">수정</button>
+    </form>
+
+    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+        <a href="/board/view/<%= board.type_id %>/<%= pNum %>">
+            <button type="button" class="btn btn-info me-md-2">목록</button>
+        </a>
+    </div>
+</div>
